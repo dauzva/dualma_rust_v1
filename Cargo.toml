@@ -1,0 +1,26 @@
+[package]
+name = "dualma"
+version = "0.1.0"
+edition = "2021"
+description = "Dual moving-average strategy optimizer (Rust port, bit-exact with the Python original)"
+
+[lib]
+name = "dualma"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dualma"
+path = "src/main.rs"
+
+# No dependencies: everything (zip/deflate, xlsx, blake2b, Mersenne Twister) is implemented in-tree,
+# so the build needs no network access and the numerics are fully under our control.
+[dependencies]
+
+# Bit-exactness notes: Rust never contracts a*b+c into FMA and has no fast-math, so every optimisation
+# level produces the same IEEE-754 results.  These settings are therefore purely about speed.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = false

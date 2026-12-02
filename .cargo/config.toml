@@ -1,0 +1,4 @@
+# Link the C runtime into the program, so dualma.exe runs without the Visual C++ redistributable.
+# (Only affects how the program is linked; no effect on results.)
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

@@ -1,0 +1,8 @@
+/target
+/outputs/*
+!/outputs/.gitkeep
+/data/1440min/*
+/data/1min/*
+!/data/1440min/.gitkeep
+!/data/1min/.gitkeep
+*.exe
